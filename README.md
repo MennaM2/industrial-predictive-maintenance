@@ -50,7 +50,7 @@ Supabase (Postgres) · Recharts
 
 | Overview | Machine detail |
 |---|---|
-| ![Overview](docs/images/Overview.png) | ![Machine detail](docs/images/web_machine_detail.png) |
+| ![Overview](docs/images/Machine-Overview.png) | ![Machine detail](docs/images/web_machine_detail.png) |
 
 | Anomalies | Maintenance queue |
 |---|---|
