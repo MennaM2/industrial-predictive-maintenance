@@ -50,19 +50,19 @@ Supabase (Postgres) · Recharts
 
 | Overview | Machine detail |
 |---|---|
-| ![Overview](docs/images/Machine-Overview.png) | ![Machine detail](docs/images/web_machine_detail.png) |
+| ![Overview](docs/images/Machine-Overview.png)| ![](docs/images/Machine-Overview1.png) | ![Machine detail](docs/images/Machine_detail.png) |
 
 | Anomalies | Maintenance queue |
 |---|---|
-| ![Anomalies](docs/images/web_anomalies.png) | ![Maintenance](docs/images/web_maintenance.png) |
+| ![Anomalies](docs/images/Anomalies.png) | ![Maintenance](docs/images/Maintenance.png) |
 
 | RUL replay (NASA C-MAPSS) | Explainability |
 |---|---|
-| ![RUL](docs/images/web_rul.png) | ![Explainability](docs/images/web_explainability.png) |
+| ![RUL](docs/images/RUL-replay.png) | ![Explainability](docs/images/Explainability.png) |
 
 | History |
 |---|
-| ![History](docs/images/web_history.png) |
+| ![History](docs/images/Prediction_history.png) |
 
 ---
 
