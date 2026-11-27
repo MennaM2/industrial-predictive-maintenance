@@ -1,0 +1,57 @@
+{
+  "model_name": "random_forest",
+  "feature_set": "engineered",
+  "feature_names": [
+    "product_type_encoded",
+    "air_temperature_k",
+    "process_temperature_k",
+    "rotational_speed_rpm",
+    "torque_nm",
+    "tool_wear_min",
+    "temperature_difference_k",
+    "mechanical_power_w",
+    "torque_wear_product"
+  ],
+  "tuned": true,
+  "calibrated": true,
+  "uncalibrated_test_brier": 0.01906792533573354,
+  "thresholds": {
+    "medium": 0.07881207716353957,
+    "decision": 0.18964964131414058
+  },
+  "trained_at_utc": "2026-11-25T18:18:37.030839+00:00",
+  "seed": 42,
+  "n_rows_after_cleaning": 10000,
+  "split_sizes": {
+    "train": 6000,
+    "val": 2000,
+    "test": 2000
+  },
+  "validation_metrics": {
+    "threshold": 0.18964964131414058,
+    "precision": 0.6,
+    "recall": 0.8382352941176471,
+    "f1": 0.6993865030674846,
+    "pr_auc": 0.8538889560038493,
+    "roc_auc": 0.9814273535501157,
+    "tn": 1894,
+    "fp": 38,
+    "fn": 11,
+    "tp": 57,
+    "brier": 0.010776981135695966
+  },
+  "test_metrics": {
+    "threshold": 0.18964964131414058,
+    "precision": 0.6744186046511628,
+    "recall": 0.8529411764705882,
+    "f1": 0.7532467532467533,
+    "pr_auc": 0.8737761105544023,
+    "roc_auc": 0.9850277067348678,
+    "tn": 1904,
+    "fp": 28,
+    "fn": 10,
+    "tp": 58,
+    "brier": 0.009545493428723127
+  },
+  "data_note": "Trained on AI4I 2020 (a synthetic benchmark dataset, not real plant data)."
+}

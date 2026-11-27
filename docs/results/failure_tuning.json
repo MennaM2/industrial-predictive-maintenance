@@ -1,0 +1,11 @@
+{
+  "model": "random_forest",
+  "feature_set": "engineered",
+  "best_cv_pr_auc": 0.9011921069954167,
+  "best_params": {
+    "n_estimators": 200,
+    "min_samples_leaf": 2,
+    "max_features": 0.5,
+    "max_depth": 6
+  }
+}

@@ -1,0 +1,10 @@
+feature,mean_abs_shap
+rotational_speed_rpm,0.10177923438722519
+mechanical_power_w,0.09178058915875477
+torque_nm,0.07776809471059354
+tool_wear_min,0.07147337943099555
+torque_wear_product,0.06311772456670843
+temperature_difference_k,0.06251193017397895
+air_temperature_k,0.02998353091207082
+process_temperature_k,0.012501065073415921
+product_type_encoded,0.0047468774619924626

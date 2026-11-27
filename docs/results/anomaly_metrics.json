@@ -1,0 +1,51 @@
+{
+  "sensors": [
+    "process_temperature_k",
+    "vibration_mm_s",
+    "pressure_bar",
+    "rotational_speed_rpm",
+    "torque_nm"
+  ],
+  "rolling_window": 10,
+  "feature_names": [
+    "process_temperature_k",
+    "vibration_mm_s",
+    "pressure_bar",
+    "rotational_speed_rpm",
+    "torque_nm",
+    "process_temperature_k_roll_mean_10",
+    "vibration_mm_s_roll_mean_10",
+    "pressure_bar_roll_mean_10",
+    "rotational_speed_rpm_roll_mean_10",
+    "torque_nm_roll_mean_10"
+  ],
+  "primary_detector": "isolation_forest",
+  "critical_severity": 1.5,
+  "trained_at_utc": "2026-11-25T18:33:31.728395+00:00",
+  "seed": 42,
+  "data_note": "Trained and evaluated on a SYNTHETIC stream with injected anomalies.",
+  "detectors": {
+    "isolation_forest": {
+      "threshold": 0.5339817006798926,
+      "normal_median": 0.46956688745656183,
+      "test_metrics": {
+        "threshold": 0.5339817006798926,
+        "precision": 0.8314785373608903,
+        "recall": 0.7115646258503401,
+        "f1": 0.7668621700879765,
+        "pr_auc": 0.8474770885854505,
+        "roc_auc": 0.9816633231267378,
+        "tn": 6659,
+        "fp": 106,
+        "fn": 212,
+        "tp": 523
+      },
+      "episode_metrics": {
+        "n_episodes": 16,
+        "episodes_detected": 15,
+        "episode_recall": 0.9375,
+        "mean_detection_delay_cycles": 2.2666666666666666
+      }
+    }
+  }
+}

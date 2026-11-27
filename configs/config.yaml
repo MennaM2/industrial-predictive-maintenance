@@ -1,0 +1,92 @@
+project:
+  name: industrial-predictive-maintenance
+  seed: 42
+
+paths:
+  raw_data: data/raw
+  interim_data: data/interim
+  processed_data: data/processed
+  synthetic_data: data/synthetic
+  models: models
+  artifacts: artifacts
+  mlruns: mlruns
+  database: data/processed/predictive_maintenance.db
+
+logging:
+  level: INFO
+
+# ---- Dataset A: AI4I 2020 (failure classification) ----
+ai4i:
+  filename: ai4i2020.csv
+  test_size: 0.2
+  val_size: 0.2
+  threshold_beta: 2.0          # F-beta used to pick the failure decision threshold (beta>1 favours recall)
+  medium_recall_target: 0.95   # "medium risk" starts where validation recall reaches this value
+  random_forest:
+    n_estimators: 300
+    max_depth: 12
+    min_samples_leaf: 2
+  xgboost:
+    n_estimators: 300
+    max_depth: 4
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+
+# ---- Dataset B: NASA C-MAPSS (RUL) ----
+cmapss:
+  subset: FD001
+  window_size: 30
+  rul_clip: 125
+  near_term_horizon: 30
+  val_engine_fraction: 0.2
+  min_sensor_std: 0.01
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.2
+  epochs: 40
+  batch_size: 256
+  learning_rate: 0.001
+  patience: 6
+
+# ---- Dataset C: synthetic stream + anomaly detection ----
+synthetic:
+  n_train_machines: 8
+  n_val_machines: 3
+  n_test_machines: 5
+  cycles_per_machine: 1500
+  anomaly_probability: 0.002   # per-cycle chance that an anomaly episode starts (test stream only)
+
+anomaly:
+  rolling_window: 10
+  threshold_percentile: 98.0   # of anomaly scores on held-out NORMAL data
+  # severity = (score - normal median) / (threshold - normal median); 1.0 sits at the threshold.
+  # Isolation Forest scores saturate, so extreme anomalies land around 1.5-3, hence 1.5.
+  critical_severity: 1.5
+  primary_detector: isolation_forest
+  isolation_forest:
+    n_estimators: 300
+    max_samples: 0.85
+    max_features: 0.2
+  autoencoder:
+    hidden_size: 16
+    bottleneck_size: 4
+    epochs: 60
+    batch_size: 256
+    learning_rate: 0.001
+    patience: 8
+
+# ---- Simulated industrial communication (NOT real equipment) ----
+simulation:
+  n_machines: 6
+  interval_seconds: 2.0
+  anomaly_probability: 0.01
+  mqtt_host: localhost
+  mqtt_port: 1883
+  mqtt_topic_prefix: plant/line1
+  modbus_host: 127.0.0.1
+  modbus_port: 5020
+
+api:
+  host: 127.0.0.1
+  port: 8000

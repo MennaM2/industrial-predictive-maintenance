@@ -1,0 +1,24 @@
+# Run from the repo root:  docker compose -f docker/docker-compose.yml up --build
+# Train models first (python -m src.models.train_failure / train_anomaly): ./models is mounted.
+x-app: &app
+  build: {context: .., dockerfile: docker/Dockerfile}
+  volumes: ["../models:/app/models", "../artifacts:/app/artifacts", "../data:/app/data"]
+  environment: &env
+    PM_MQTT_HOST: mosquitto
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    volumes: ["./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro"]
+    ports: ["1883:1883"]
+  api:
+    <<: *app
+    ports: ["8000:8000"]
+  publisher:
+    <<: *app
+    command: python -m communication.mqtt_publisher
+    depends_on: [mosquitto]
+  ingestion:
+    <<: *app
+    command: python -m communication.ingestion mqtt
+    depends_on: [mosquitto]

@@ -1,0 +1,66 @@
+{
+  "subset": "FD001",
+  "window": 30,
+  "rul_clip": 125,
+  "sensors": [
+    "s_2",
+    "s_3",
+    "s_4",
+    "s_7",
+    "s_8",
+    "s_9",
+    "s_11",
+    "s_12",
+    "s_13",
+    "s_14",
+    "s_15",
+    "s_17",
+    "s_20",
+    "s_21"
+  ],
+  "hidden_size": 64,
+  "num_layers": 2,
+  "dropout": 0.2,
+  "device": "cpu",
+  "epochs_run": 27,
+  "trained_at_utc": "2026-11-27T01:37:31.348015+00:00",
+  "seed": 42,
+  "test_metrics_lstm": {
+    "mae": 9.788533372879028,
+    "rmse": 13.014722932529526,
+    "nasa_score": 276.00832341348183
+  },
+  "test_metrics_xgboost_baseline": {
+    "mae": 9.068412122726441,
+    "rmse": 12.114517047246952,
+    "nasa_score": 226.91935378659196
+  },
+  "near_term_failure_rul_le_horizon": {
+    "horizon": 30,
+    "threshold": -30.0,
+    "precision": 0.92,
+    "recall": 0.92,
+    "f1": 0.92,
+    "pr_auc": 0.9874267806267807,
+    "roc_auc": 0.9957333333333334,
+    "tn": 73,
+    "fp": 2,
+    "fn": 2,
+    "tp": 23
+  },
+  "near_term_failure_xgboost_baseline": {
+    "horizon": 30,
+    "threshold": -30.0,
+    "precision": 0.9523809523809523,
+    "recall": 0.8,
+    "f1": 0.8695652173913043,
+    "pr_auc": 0.9822770947193737,
+    "roc_auc": 0.9941333333333333,
+    "tn": 74,
+    "fp": 1,
+    "fn": 5,
+    "tp": 20
+  },
+  "n_test_engines": 100,
+  "note": "Test RUL is evaluated at the last cycle of each test engine; true RUL is clipped at rul_clip for comparison."
+}

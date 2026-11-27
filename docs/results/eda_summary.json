@@ -1,0 +1,10 @@
+{
+  "n_rows": 10000,
+  "failure_rate": 0.0339,
+  "failure_rate_by_type": {
+    "H": 0.020937188434695914,
+    "L": 0.03916666666666667,
+    "M": 0.02769436102769436
+  },
+  "failures_explained_by_mode_flags": 9973
+}
